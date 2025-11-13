@@ -26,11 +26,17 @@ repositories {
 
 dependencies {
 	implementation("org.springframework.boot:spring-boot-starter-data-jpa")
-	implementation("org.springframework.boot:spring-boot-starter-security")
+    implementation("org.springframework.boot:spring-boot-starter-data-redis")
+    implementation("org.springframework.boot:spring-boot-starter-security")
 	implementation("org.springframework.boot:spring-boot-starter-web")
 
-	compileOnly("org.projectlombok:lombok")
-	runtimeOnly("org.postgresql:postgresql")
+    implementation("io.jsonwebtoken:jjwt:0.12.3")
+    implementation("javax.xml.bind:jaxb-api:2.3.1")
+
+    compileOnly("org.projectlombok:lombok")
+
+    implementation("redis.clients:jedis")
+    runtimeOnly("org.postgresql:postgresql")
 
 	annotationProcessor("org.projectlombok:lombok")
 
