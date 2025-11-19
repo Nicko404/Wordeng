@@ -1,5 +1,6 @@
 package com.example.wordeng.config;
 
+import com.example.wordeng.security.JwtAccessDeniedHandler;
 import com.example.wordeng.security.JwtAuthenticationEntryPoint;
 import com.example.wordeng.security.JwtAuthenticationFilter;
 import lombok.RequiredArgsConstructor;
@@ -28,6 +29,8 @@ public class SecurityConfiguration {
 
     private final JwtAuthenticationEntryPoint authenticationEntryPoint;
 
+    private final JwtAccessDeniedHandler jwtAccessDeniedHandler;
+
     @Bean
     public PasswordEncoder passwordEncoder() {
         return new BCryptPasswordEncoder();
@@ -54,9 +57,12 @@ public class SecurityConfiguration {
                                 .requestMatchers("/api/v1/auth/**").permitAll()
                                 .anyRequest().authenticated()
                 ))
-                .exceptionHandling(configurer -> configurer.authenticationEntryPoint(authenticationEntryPoint))
+                .exceptionHandling(configurer ->
+                        configurer.authenticationEntryPoint(authenticationEntryPoint)
+                                .accessDeniedHandler(jwtAccessDeniedHandler)
+                )
                 .csrf(AbstractHttpConfigurer::disable)
-                .sessionManagement(httpSecuritySessionManagementConfigurer ->  httpSecuritySessionManagementConfigurer.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+                .sessionManagement(httpSecuritySessionManagementConfigurer -> httpSecuritySessionManagementConfigurer.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authenticationProvider(authenticationProvider)
                 .addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class);
 

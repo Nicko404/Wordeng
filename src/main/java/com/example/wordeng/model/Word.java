@@ -28,8 +28,17 @@ public class Word {
 
     private String transcription;
 
+    @ElementCollection
+    @CollectionTable(name = "word_translations", joinColumns = @JoinColumn(name = "word_id"))
+    @Column(name = "translation")
+    @ToString.Exclude
+    @EqualsAndHashCode.Exclude
+    @Builder.Default
     private List<String> translations = new ArrayList<>();
 
+    @ToString.Exclude
+    @EqualsAndHashCode.Exclude
+    @Builder.Default
     private List<String> examples = new ArrayList<>();
 
     @Column(name = "part_of_speech")
@@ -40,9 +49,12 @@ public class Word {
     private Difficulty difficulty;
 
     @ManyToOne(fetch = FetchType.EAGER, cascade = CascadeType.ALL)
-    @JoinColumn(name = "createdB_by")
+    @JoinColumn(name = "created_by")
     private User createdBy;
 
+    @ElementCollection
+    @CollectionTable(name = "word_tags", joinColumns = @JoinColumn(name = "word_id"))
+    @Column(name = "tag")
     @ToString.Exclude
     @EqualsAndHashCode.Exclude
     @Builder.Default
